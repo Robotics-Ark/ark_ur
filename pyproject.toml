@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ur10"
+version = "0.1"
+description="UR10 driver for the ARK framework",
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "ark",
+    "numpy",
+    "pyfri",
+    "rtde",
+    "scipy",
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools.packages.find]
+include = ["ur10"]
