@@ -1,0 +1,3 @@
+[submodule "ur_rtde"]
+	path = ur_rtde
+	url = https://github.com/UniversalRobots/RTDE_Python_Client_Library.git

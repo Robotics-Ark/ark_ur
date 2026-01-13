@@ -59,8 +59,6 @@ class UR10Driver(RobotDriver):
         log.info("Shutting down UR10 driver.")
         pass
 
-
-
 class DriverTestNode(HybridNode):
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         super().__init__("driver_node")
@@ -96,6 +94,7 @@ class DriverTestNode(HybridNode):
 
             self.pub.publish(joint_state_msg)
 
+CONFIG_PATH = "ur10_test.yaml"
 if __name__ == "__main__":
     name = "ur10"
     main(DriverTestNode, ConfigPath(CONFIG_PATH).read_yaml())

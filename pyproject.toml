@@ -5,15 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ur10"
 version = "0.1"
-description="UR10 driver for the ARK framework",
+description = "UR10 driver for the ARK framework"
 readme = "README.md"
 requires-python = ">=3.10"
 
 dependencies = [
     "ark",
     "numpy",
-    "pyfri",
-    "rtde",
     "scipy",
 ]
 
@@ -24,4 +22,4 @@ classifiers = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["ur10"]
+include = ["ur_10", "ur_rtde"]
