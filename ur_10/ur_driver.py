@@ -66,7 +66,7 @@ class UR10Driver(RobotDriver):
         joints: List[str],
         cmds: Dict[str, float],
             **kwargs) -> None:
-        raise NotImplementedError
+        pass
 
     def shutdown_driver(self) -> None:
         # shutdown the driver
