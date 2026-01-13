@@ -1,6 +1,6 @@
 from ark.system.driver.robot_driver import RobotDriver
 from ark.tools.log import log
-from ark.client.comm_infrastructure.base_node import BaseNode
+from ark.client.comm_infrastructure.base_node import BaseNode, main
 from ark.client.comm_infrastructure.hybrid_node import HybridNode
 from arktypes import string_t, joint_state_t
 from ark.utils.utils import ConfigPath
@@ -15,18 +15,20 @@ import numpy as np
 from typing import Dict, Any, List, Optional
 import traceback
 
-# change for robot setup
-IP = 192.168.1.3
-PORT = 30004
-
 class UR10Driver(RobotDriver):
     def __init__(
         self,
         component_name: str,
         component_config: Dict[str, Any] = None,
         sim: bool = False,) -> None:
+
+        # initialise
         super().__init__(component_name, component_config, sim)
-        self.con_config = rtde_config.ConfigFile("ur10_rtde_config.xml")
+        IP = self.config['robot_ip']
+        PORT = self.config['robot_port']
+
+        # intialise the rtde connection
+        self.con_config = rtde_config.ConfigFile("./ur10_rtde_config.xml")
         state_names, state_types = self.con_config.get_recipe("state")
         self.connection = rtde.RTDE(IP, PORT)
         self.connection.connect()
@@ -52,6 +54,18 @@ class UR10Driver(RobotDriver):
 
     def pass_joint_velocities(self, joints: List[str]) -> Dict[str, float]:
         # retrieve joint velocities from robot
+        raise NotImplementedError
+
+    def pass_joint_efforts(self, joints: List[str]) -> Dict[str, float]:
+        # retrieve joint efforts from robot
+        raise NotImplementedError
+
+    def pass_joint_group_control_cmd(
+        self,
+        control_mode: str,
+        joints: List[str],
+        cmds: Dict[str, float],
+            **kwargs) -> None:
         raise NotImplementedError
 
     def shutdown_driver(self) -> None:

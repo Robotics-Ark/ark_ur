@@ -1,7 +1,6 @@
 source: "urdf"
 urdf_path: "robots/robot.urdf"
 class_dir: "../ur_10/"
-real_config:
-	robot_ip: 192.168.1.3
-	robot_port: 30002
+robot_ip: 192.168.1.3
+robot_port: 30002
 
